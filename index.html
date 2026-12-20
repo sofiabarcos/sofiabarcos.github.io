@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Datos básicos de la página: idioma, acentos, tamaño en celulares -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sofía Barcos</title>
+  <meta name="description" content="Sofía Barcos, estudiante de Ingeniería en Computación (Udelar). Proyectos de automatización, APIs y páginas web.">
+
+  <!-- Tipografías de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500;600&family=Onest:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+
+  <!-- Los estilos (colores, tamaños, ubicación) están en otro archivo -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Barra de arriba con links a cada sección -->
+  <header class="nav">
+    <a class="logo" href="#inicio">Sofía Barcos</a>
+    <nav>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- Portada: lo primero que se ve -->
+  <section class="hero" id="inicio">
+    <div class="hero-texto">
+      <h1>¿Y si las tareas repetitivas se hicieran solas?</h1>
+      <p class="subtitulo">Yo me encargo de automatizarlas para que vos te ocupes de lo importante.</p>
+      <div class="botones">
+        <a class="boton principal" href="#proyectos">Ver mis proyectos</a>
+        <a class="boton" href="https://wa.me/59894644420">WhatsApp</a>
+        <a class="boton" href="https://www.linkedin.com/in/sof%C3%ADa-barcos-96a46b410/">LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="hero-foto">
+      <!-- Animación: una ventana de código que se escribe sola (el texto lo pone el JavaScript de abajo) -->
+      <div class="terminal" aria-hidden="true">
+        <div class="barra"><i></i><i></i><i></i><span>automatizar.js</span></div>
+        <pre id="codigo"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre mí -->
+  <section class="seccion" id="sobre-mi">
+    <h2>Sobre mí</h2>
+    <div class="dos-columnas">
+      <div>
+        <div class="perfil">
+          <!-- Foto: el archivo foto.jpg está en la misma carpeta. Si no carga, se ven las iniciales -->
+          <div class="foto">
+            <img src="foto.jpg" alt="Foto de Sofía Barcos" onerror="this.remove()">
+            <span>SB</span>
+          </div>
+          <div>
+            <h3 class="nombre">Sofía Barcos</h3>
+            <p class="rol">Estudiante de Ingeniería en Computación · Udelar, Uruguay</p>
+          </div>
+        </div>
+        <p>Trabajo en el área de tecnología de una franquicia de una red inmobiliaria global, donde doy soporte tecnológico a los agentes y armo talleres prácticos para que aprendan a usar herramientas digitales. Ahí también desarrollo proyectos propios, como una integración entre sistemas y tarjetas de contacto digitales para el equipo, y sigo sumando nuevos.</p>
+        <p>Además, hoy estoy ayudando a una autora a lanzar su libro, y siempre tengo algún proyecto nuevo en marcha.</p>
+        <p>Me interesan el desarrollo, el testing (QA) y el soporte IT.</p>
+      </div>
+      <div>
+        <h3>Uso</h3>
+        <ul class="etiquetas" id="uso"></ul>
+        <h3>Estoy aprendiendo</h3>
+        <ul class="etiquetas suave" id="aprendiendo"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proyectos: las tarjetas se arman con JavaScript a partir de la lista de abajo -->
+  <section class="seccion fondo" id="proyectos">
+    <h2>Proyectos</h2>
+    <p class="intro">Algunos de los proyectos en los que trabajé y en los que estoy trabajando ahora.</p>
+    <div class="tarjetas" id="lista-proyectos"></div>
+  </section>
+
+  <!-- Contacto -->
+  <section class="seccion contacto" id="contacto">
+    <h2>Hablemos</h2>
+    <p>Si querés saber más de algún proyecto o tenés una propuesta, escribime.</p>
+    <div class="botones">
+      <!-- wa.me/número abre un chat de WhatsApp. El número va con código de país, sin + ni espacios -->
+      <a class="boton principal" href="https://wa.me/59894644420">WhatsApp</a>
+      <a class="boton" href="mailto:sobarcos04@gmail.com">Correo</a>
+      <a class="boton" href="https://www.linkedin.com/in/sof%C3%ADa-barcos-96a46b410/">LinkedIn</a>
+      <a class="boton" href="https://github.com/sofiabarcos">GitHub</a>
+    </div>
+    <!-- El correo también va escrito, por si el botón no abre un programa de mail -->
+    <p class="correo">sobarcos04@gmail.com</p>
+  </section>
+
+  <footer>Hecho por Sofía con HTML, CSS y JavaScript · Publicado con GitHub Pages</footer>
+
+  <script>
+    // ----- Datos -----
+    // Para agregar un proyecto nuevo, sumá un objeto a esta lista. No hace falta tocar el HTML.
+    // Si un proyecto todavía no tiene link, dejá link: "" y el botón no aparece.
+    const proyectos = [
+      {
+        titulo: "Integración de propiedades entre un CRM y un portal",
+        problema: "Las propiedades de la oficina se cargaban a mano en dos sistemas y se desactualizaban.",
+        solucion: "Un servicio en Google Apps Script que consulta la API del CRM, filtra por agente, zona y estado, y entrega las propiedades en JSON al portal.",
+        resultado: "Unas 265 propiedades se publican y actualizan solas.",
+        estado: "En uso",
+        tecnologias: ["Google Apps Script", "API REST", "JSON", "Google Sheets"],
+        link: "https://github.com/sofiabarcos/caso-integracion-tokko-propuy"
+      },
+      {
+        titulo: "Tarjetas de contacto digitales con NFC y QR",
+        problema: "Las tarjetas de papel del equipo se gastaban y había que reimprimirlas cada vez que cambiaba un dato.",
+        solucion: "Una sola página web que arma la tarjeta de cada agente según el link, grabado en una tarjeta NFC y en un código QR.",
+        resultado: "Un agente nuevo es una fila más en una planilla, sin reimprimir nada.",
+        estado: "En uso",
+        tecnologias: ["HTML", "CSS", "JavaScript", "GitHub Pages", "NFC"],
+        link: "https://github.com/sofiabarcos/caso-tarjetas-digitales-nfc"
+      },
+      {
+        titulo: "Lanzamiento de un libro, en papel y digital",
+        problema: "Una autora lanzaba su libro en papel y en ebook y necesitaba la parte digital: web, venta online, redes e invitaciones a la presentación.",
+        solucion: "La acompaño en todo el lanzamiento: la landing page del libro, la publicación en portales como Amazon y Hotmart, su Instagram y una invitación a la presentación con Google Forms y Apps Script: según lo que responde cada persona, le llega solo un mail con su código de descuento.",
+        resultado: "El lanzamiento se está preparando ahora.",
+        estado: "En curso",
+        tecnologias: ["Google Apps Script", "Google Forms", "Landing page", "Amazon KDP", "Hotmart"],
+        link: "https://github.com/sofiabarcos/caso-lanzamiento-libro"
+      }
+    ];
+
+    const uso = ["JavaScript", "Google Apps Script", "HTML", "CSS", "Git", "JSON", "APIs REST"];
+    const aprendiendo = ["Python", "Bases de datos", "Desarrollo web"];
+
+    // ----- Animación de la ventana de código -----
+    // Cada línea se escribe letra por letra; al terminar, espera y vuelve a empezar.
+    const lineas = [
+      "// tarea repetitiva detectada",
+      "const datos = await api.traer();",
+      "",
+      "const listos = datos",
+      "  .filter(d => d.disponible)",
+      "  .map(formatear);",
+      "",
+      "publicar(listos);",
+      "",
+      "✓ 265 propiedades publicadas",
+      "✓ 0 cargas a mano"
+    ];
+    const pantalla = document.getElementById('codigo');
+    const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Pinta el texto con colores: comentarios, resultados y código
+    function pintar(texto) {
+      return texto.split('\n').map(l =>
+        l.startsWith('//') ? `<span class="c">${l}</span>` :
+        l.startsWith('✓') ? `<span class="ok">${l}</span>` : l
+      ).join('\n');
+    }
+
+    const completo = lineas.join('\n');
+    if (sinMovimiento) {
+      pantalla.innerHTML = pintar(completo);
+    } else {
+      let i = 0;
+      function escribir() {
+        i++;
+        pantalla.innerHTML = pintar(completo.slice(0, i)) + '<b class="cursor">▍</b>';
+        if (i < completo.length) setTimeout(escribir, completo[i] === '\n' ? 260 : 38);
+        else setTimeout(() => { i = 0; escribir(); }, 3500);
+      }
+      escribir();
+    }
+
+    // ----- Dibujar en la página -----
+    // map() recorre la lista y convierte cada dato en un pedazo de HTML; join('') los pega.
+    const etiquetas = lista => lista.map(t => `<li>${t}</li>`).join('');
+    document.getElementById('uso').innerHTML = etiquetas(uso);
+    document.getElementById('aprendiendo').innerHTML = etiquetas(aprendiendo);
+
+    document.getElementById('lista-proyectos').innerHTML = proyectos.map(p => `
+      <article class="tarjeta">
+        <span class="estado ${p.estado === 'En curso' ? 'activo' : ''}">${p.estado}</span>
+        <h3>${p.titulo}</h3>
+        <dl>
+          <dt>El problema</dt><dd>${p.problema}</dd>
+          <dt>Lo que hice</dt><dd>${p.solucion}</dd>
+          <dt>El resultado</dt><dd>${p.resultado}</dd>
+        </dl>
+        <ul class="etiquetas suave">${etiquetas(p.tecnologias)}</ul>
+        ${p.link ? `<a class="leer" href="${p.link}">Leer el caso completo →</a>` : ''}
+      </article>
+    `).join('');
+  </script>
+</body>
+</html>
