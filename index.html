@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sofía Barcos</title>
+  <meta name="claude:search" content="Página personal de portafolio de una estudiante de Ingeniería en Computación. Muestra quién es, sus proyectos con casos de estudio y links a GitHub y LinkedIn. Diseño de una sola página con una franja azul, una animación de código y tarjetas de proyectos.">
   <meta name="description" content="Sofía Barcos, estudiante de Ingeniería en Computación (Udelar). Proyectos de automatización, APIs y páginas web.">
 
   <!-- Tipografías de Google Fonts -->
@@ -105,6 +106,7 @@
     // ----- Datos -----
     // Para agregar un proyecto nuevo, sumá un objeto a esta lista. No hace falta tocar el HTML.
     // Si un proyecto todavía no tiene link, dejá link: "" y el botón no aparece.
+    // textoLink es opcional: cambia el texto del botón (si no está, dice "Leer el caso completo →").
     const proyectos = [
       {
         titulo: "Integración de propiedades entre un CRM y un portal",
@@ -132,6 +134,16 @@
         estado: "En curso",
         tecnologias: ["Google Apps Script", "Google Forms", "Landing page", "Amazon KDP", "Hotmart"],
         link: "https://github.com/sofiabarcos/caso-lanzamiento-libro"
+      },
+      {
+        titulo: "Web personal para un agente inmobiliario",
+        problema: "Un agente inmobiliario quería una web propia que lo distinguiera, porque las que ofrece la red se parecen todas.",
+        solucion: "Una web de una sola página con sus propiedades, un acceso al buscador de la red, su propuesta para vender o alquilar con tasación gratis, el plan de comercialización y contacto directo por WhatsApp. Enlaza a sus listados oficiales en vez de usar la API interna de la empresa.",
+        resultado: "Publicada en GitHub Pages y lista para compartir con sus clientes.",
+        estado: "En uso",
+        tecnologias: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
+        link: "https://joaquinmanavella.github.io",
+        textoLink: "Ver la web →"
       }
     ];
 
@@ -194,7 +206,7 @@
           <dt>El resultado</dt><dd>${p.resultado}</dd>
         </dl>
         <ul class="etiquetas suave">${etiquetas(p.tecnologias)}</ul>
-        ${p.link ? `<a class="leer" href="${p.link}">Leer el caso completo →</a>` : ''}
+        ${p.link ? `<a class="leer" href="${p.link}">${p.textoLink || 'Leer el caso completo →'}</a>` : ''}
       </article>
     `).join('');
   </script>
